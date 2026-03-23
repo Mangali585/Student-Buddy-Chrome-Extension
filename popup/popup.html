@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Buddy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h1 style="margin: 0; font-size: 1.3rem;"><span class="main-logo">Student Buddy</span> <span class="logo-emoji">🎓</span></h1>
+                <div class="header-controls" style="display: flex; align-items: center; gap: 8px;">
+                    <div class="dark-mode-toggle-container" style="display: flex; align-items: center;">
+                        <span id="dark-mode-icon" style="font-size: 1.2rem; margin-right: 6px; cursor: default;">🌙</span>
+                        <label class="switch">
+                            <input type="checkbox" id="dark-mode-toggle">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <button id="logout-btn" title="Sign Out" style="background: none; border: none; cursor: pointer; font-size: 1.2rem; display: none; transition: transform 0.2s;">🚪</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Animated Study Banner -->
+        <div class="hero-banner" style="margin: 10px 0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); height: 100px; display: flex; align-items: center; justify-content: center; background: #000;">
+            <img src="../images/study.gif" alt="Study Animation" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.9;">
+        </div>
+
+        <div id="thought-of-the-day" class="thought-container">
+            <p id="daily-quote">"Loading thought..."</p>
+        </div>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="dashboard">🕒 Timer</button>
+            <button class="tab-btn" data-tab="notes">🗒️ Notes</button>
+            <button class="tab-btn" data-tab="tasks">✅ Tasks</button>
+            <button class="tab-btn" data-tab="focus">🛡️ Focus</button>
+        </nav>
+
+        <main class="tab-content">
+            <!-- Dashboard / Timer Tab -->
+            <section id="dashboard" class="tab-pane active">
+                <div class="timer-setup" style="text-align: center; margin-bottom: 10px; display: flex; gap: 5px; justify-content: center; align-items: center;">
+                    <input type="text" id="timer-task" placeholder="Task name..." style="flex: 2; padding: 6px; border: 1px solid #ccc; border-radius: 4px;">
+                    <input type="number" id="timer-mins" value="25" min="1" max="120" style="flex: 1; padding: 6px; border: 1px solid #ccc; border-radius: 4px; text-align: center;">
+                    <span style="font-size: 0.9rem;">min</span>
+                </div>
+                
+                <p id="active-task-display" style="text-align: center; font-size: 1.05rem; color: var(--accent-color); font-weight: 600; margin-top: 15px; margin-bottom: 5px; min-height: 24px;"></p>
+                
+                <div class="timer-display" style="display: flex; justify-content: center; align-items: center; gap: 15px;">
+                    <svg id="timer-icon" class="hero-icon sand-hourglass" width="50" height="70" viewBox="0 0 40 60" style="margin-right: 5px;">
+                        <path d="M5,2 L35,2 L25,30 L35,58 L5,58 L15,30 Z" fill="rgba(255,112,67,0.08)" stroke="#FF7043" stroke-width="3" stroke-linejoin="round"/>
+                        <!-- Sand -->
+                        <polygon class="sand-top" points="8,4 32,4 23,28 17,28" fill="#FFCA28"/>
+                        <polygon class="sand-bottom" points="17,32 23,32 32,56 8,56" fill="#FFCA28"/>
+                        <!-- Droplet -->
+                        <rect class="sand-drop" x="19" y="30" width="2" height="15" fill="#FFCA28"/>
+                    </svg>
+                    <span id="time" style="font-size: 3.5rem;">25:00</span>
+                </div>
+                <div class="timer-controls">
+                    <button id="start-btn">Start</button>
+                    <button id="pause-btn">Pause</button>
+                    <button id="reset-btn">Reset</button>
+                </div>
+                <div class="stats-mini">
+                    <p>Sessions today: <span id="session-count">0</span></p>
+                </div>
+            </section>
+
+            <!-- Notes Tab -->
+            <section id="notes" class="tab-pane">
+                <div class="tab-hero notes-hero">
+                    <span class="hero-icon notes-icon">📝</span>
+                </div>
+                <div class="note-editor">
+                    <div class="toolbar">
+                        <button type="button" id="format-b" title="Bold" class="toolbar-btn"><b>B</b></button>
+                        <button type="button" id="format-u" title="Underline" class="toolbar-btn"><u>U</u></button>
+                        <button type="button" id="format-h3" title="Heading Mode" class="toolbar-btn"><b>H</b></button>
+                        <button type="button" id="format-ul" title="Bullet List" class="toolbar-btn">• List</button>
+                        <button type="button" id="format-ol" title="Number List" class="toolbar-btn">1. List</button>
+                        <button type="button" id="format-clear" title="Normal Text" class="toolbar-btn" style="margin-left:auto;">Clear</button>
+                    </div>
+                    <div id="note-input" contenteditable="true" aria-placeholder="Start writing a note..."></div>
+                    <button type="button" id="save-note-btn">Save Note</button>
+                </div>
+                
+                <div class="notes-grid" id="notes-container">
+                    <!-- Notes will be injected here -->
+                </div>
+            </section>
+
+            <!-- Tasks Tab -->
+            <section id="tasks" class="tab-pane">
+                <div class="tab-hero tasks-hero">
+                    <span class="hero-icon tasks-icon">📌</span>
+                </div>
+                <div class="tasks-container">
+                    <form id="add-task-form">
+                        <input type="text" id="new-task-input" placeholder="What needs to be done?" required>
+                        <button type="submit" id="add-task-btn">+</button>
+                    </form>
+                    <ul id="task-list" class="task-list">
+                        <!-- Tasks will be injected here -->
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Focus Mode Tab -->
+            <section id="focus" class="tab-pane">
+                <div class="tab-hero focus-hero">
+                    <span class="hero-icon focus-icon">🧑‍💻</span>
+                </div>
+                <div class="focus-toggle">
+                    <label class="switch">
+                        <input type="checkbox" id="focus-toggle-btn">
+                        <span class="slider round"></span>
+                    </label>
+                    <span id="focus-status">Focus Mode Off</span>
+                </div>
+                <div class="blocked-sites">
+                    <h3>Blocked Sites</h3>
+                    <ul id="blocked-list">
+                        <!-- Blocked sites list -->
+                    </ul>
+                    <div class="add-site">
+                        <input type="text" id="new-site-input" placeholder="e.g. facebook.com">
+                        <button id="add-site-btn">+</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Firebase Auth Overlay -->
+    <div id="auth-overlay" class="auth-overlay" style="display: flex;">
+        <div class="auth-card">
+            <!-- Animated Profile Icon -->
+            <img src="../images/study.gif" alt="Study Avatar" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 15px; border: 3px solid var(--primary-color); box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+            <h2 style="margin-top: 0; font-size: 1.8rem;"><span class="main-logo">Student Buddy</span> <span class="logo-emoji">🎓</span></h2>
+            <p style="color: #666; margin-bottom: 20px; font-size: 0.95rem;">Sign in to securely sync your progress.</p>
+            
+            <input type="email" id="auth-email" placeholder="Email" style="width: 90%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 8px;">
+            <input type="password" id="auth-password" placeholder="Password" style="width: 90%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px;">
+            
+            <div style="display: flex; gap: 10px;">
+                <button id="email-login-btn" class="google-btn" style="flex: 1; justify-content: center; padding: 10px;">Login</button>
+                <button id="email-signup-btn" class="google-btn" style="flex: 1; justify-content: center; padding: 10px; background: #e8f5e9; color: #2E7D32;">Sign Up</button>
+            </div>
+            <p id="auth-error-msg" style="color: #ff5252; font-size: 0.85rem; margin-top: 15px; display: none;"></p>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs (Compat v10) - Downloaded Locally for MV3 Security -->
+    <script src="../lib/firebase-app-compat.js"></script>
+    <script src="../lib/firebase-auth-compat.js"></script>
+    <script src="../lib/firebase-firestore-compat.js"></script>
+    
+    <!-- Local Scripts -->
+    <script src="firebase-config.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

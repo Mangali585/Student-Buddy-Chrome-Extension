@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Student Buddy - AI Study Companion",
+  "version": "1.0",
+  "description": "A student productivity extension with Smart Notes, Focus Mode, and Pomodoro Timer.",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "declarativeNetRequest",
+    "alarms",
+    "activeTab",
+    "scripting",
+    "notifications"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Student Buddy"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content.js"]
+    }
+  ]
+}
